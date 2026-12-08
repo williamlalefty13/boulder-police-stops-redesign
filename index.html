@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Police Stops and Traffic Congestion in Boulder</title>
+<meta name="description" content="A critique and redesign of a dashboard about police stops and traffic in Boulder, Colorado, in 2018.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#context">Skip to the story</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="brand" href="#top">Boulder police stops, 2018</a>
+    <nav aria-label="Sections">
+      <a href="#context">Context</a>
+      <a href="#critique">Critique</a>
+      <a href="#redesign">Redesign</a>
+      <a href="#takeaways">Takeaways</a>
+    </nav>
+  </div>
+  <div class="road" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<div class="cover" id="top">
+  <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Flatirons_and_Bluebell_Road_%2852529745372%29.jpg/1920px-The_Flatirons_and_Bluebell_Road_%2852529745372%29.jpg" alt="The Flatirons rising above Bluebell Road in Boulder under a cloudy sky">
+  <div class="cover-text">
+    <h1>Police Stops and Traffic Congestion in Boulder</h1>
+    <p class="subtitle">A critique and redesign of our dashboard on 2018 traffic stops</p>
+    <p class="byline">William Alexander<br>Information Visualization, University of Colorado Boulder<br>December 2026</p>
+    <a class="down" href="#context" aria-label="Start reading">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <p class="credit">Photo: joiseyshowaa, CC BY-SA 2.0</p>
+</div>
+
+<main>
+
+<!-- ============ CONTEXT ============ -->
+<section class="chapter" id="context">
+  <div class="prose">
+    <p class="kicker">Context</p>
+    <h2>What our original dashboard set out to do</h2>
+    <p>For our Information Visualization class, Nyssa Blanca, Rogan Tinjum, Phebe Foley and I made a static dashboard about police stops in Boulder during 2018. It paired a map with three graphs so a reader could see where, when and how often stops happen, and how they ended for drivers of different ages.</p>
+
+    <aside class="callout">
+      <p class="callout-title">Our research question</p>
+      <blockquote>What patterns can we identify in Boulder traffic stops, and how do location, time of day, and driver age relate to the frequency and outcomes of these stops?</blockquote>
+    </aside>
+
+    <h3>Design goals</h3>
+    <p>Our goal was <strong>communicative, not deceptive</strong>. We wanted to:</p>
+    <ul>
+      <li>make meaningful views of Boulder traffic stops from two datasets;</li>
+      <li>give each panel its own question: where, when, which streets, and what outcome by age;</li>
+      <li>bring those views into one dashboard so patterns are easier to see and understand;</li>
+      <li>keep it calm and readable, with a shared blue, grey and gold palette.</li>
+    </ul>
+
+    <h3>The data</h3>
+    <ul>
+      <li><strong>City of Boulder police stop records, 2018:</strong> location, time, outcome and driver details.</li>
+      <li><strong>Colorado road traffic counts, 2018:</strong> chosen to ask whether busier roads also saw more stops.</li>
+    </ul>
+
+    <h3>From sketches to a dashboard</h3>
+    <p>We each sketched on our own first. The ideas included side-by-side maps of traffic volume and police stops, a chart of stops by traffic level, and bar and line graphs for streets, ages and time of day.</p>
+  </div>
+
+  <div class="wide pair">
+    <figure>
+      <button class="zoom" type="button"><img src="img/process/sketches-maps-and-streets.png" width="1220" height="776" loading="lazy" alt="Hand sketches: twin maps of traffic volume and police stops, a bar chart of streets with the most stops, and a map of frequent stop roads"></button>
+      <figcaption>Early sketches of maps and a street ranking.</figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" type="button"><img src="img/process/sketches-plan-and-age.png" width="1154" height="804" loading="lazy" alt="Hand sketches: a dashboard plan with a traffic volume map, stops by traffic level and by time, and a stacked bar chart of infractions by age"></button>
+      <figcaption>A dashboard plan built around traffic volume, and an age chart.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>Next came first prototypes of each graph.</p>
+  </div>
+
+  <figure class="wide narrower">
+    <button class="zoom" type="button"><img src="img/process/first-prototypes.png" width="1400" height="754" loading="lazy" alt="First prototypes: a map with stops scattered beyond Boulder, a red and grey age chart, a stacked street chart and an hourly line chart"></button>
+    <figcaption>First prototypes. The early map placed some stops far outside Boulder, and the age chart used red.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>At our in-class demo day, classmates liked that each graph covered a different aspect, the rush-hour shading, and the percentages and notes on the age chart. They asked for stacked bars that were easier to compare, labels on the map and bigger type.</p>
+    <p class="aside-link"><a href="https://medium.com/@mafo9866/examining-police-stops-and-traffic-congestion-in-boulder-2018-ac8fb4eadf39" target="_blank" rel="noopener">Read our original post on Medium</a></p>
+  </div>
+</section>
+
+<figure class="band band-lights">
+  <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/CHP_Charger_Front_Lights_-_National_Night_Out_2019.jpg/1920px-CHP_Charger_Front_Lights_-_National_Night_Out_2019.jpg" loading="lazy" alt="Blue and red police lights glowing in the dark">
+  <figcaption>Patrol lights (a California Highway Patrol car, shown for illustration). Photo: Noah Wulf, CC BY-SA 4.0</figcaption>
+</figure>
+
+<!-- ============ ORIGINAL ============ -->
+<section class="chapter" id="original">
+  <div class="prose">
+    <p class="kicker red">The original design</p>
+    <h2>Where we ended up</h2>
+    <p>Four panels on one page: stops by hour (#1), outcomes by age (#2), the top 15 streets (#3) and a map of stop locations (#4).</p>
+  </div>
+  <figure class="wide">
+    <button class="zoom" type="button"><img src="img/original/dashboard.png" width="1750" height="1185" loading="lazy" alt="The original Group Five Dashboard with a line chart of stops by hour, a stacked bar chart by age, a stacked bar chart of the top 15 streets and a dot map of Boulder"></button>
+    <figcaption>Our final static dashboard. Select any chart or sketch on this page to enlarge it.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ CRITIQUE ============ -->
+<section class="chapter critique" id="critique">
+  <div class="prose">
+    <p class="kicker red">Critique</p>
+    <h2>Small changes that would help</h2>
+    <p>Across the whole dashboard, I would swap “Group Five Dashboard” for a title that says what it shows, and drop the “Graph #” tags and heavy black frames so the data stands out (visual hierarchy, data-ink ratio).</p>
+
+    <div class="fix">
+      <button class="zoom" type="button"><img src="img/original/hour.png" width="1676" height="1032" loading="lazy" alt="The original chart of police stops by hour"></button>
+      <div>
+        <h3>Stops by hour</h3>
+        <ul>
+          <li>Label the 11 AM peak, since it is the main point.</li>
+          <li>Lighten the rush-hour shading so the line stays in front.</li>
+        </ul>
+        <p class="principle">Annotation, visual hierarchy</p>
+      </div>
+    </div>
+
+    <div class="fix">
+      <button class="zoom" type="button"><img src="img/original/age.png" width="1678" height="1032" loading="lazy" alt="The original chart of stops and infractions by age"></button>
+      <div>
+        <h3>Outcomes by age</h3>
+        <ul>
+          <li>Make the bars match their labels: 16–25 looks over half blue but says 47%.</li>
+          <li>Enlarge the notes and cut the guess about why the oldest drivers are stopped least.</li>
+        </ul>
+        <p class="principle">Graphical integrity, legibility</p>
+      </div>
+    </div>
+
+    <div class="fix">
+      <button class="zoom" type="button"><img src="img/original/streets.png" width="1676" height="1054" loading="lazy" alt="The original chart of the top 15 streets"></button>
+      <div>
+        <h3>Top 15 streets</h3>
+        <ul>
+          <li>Remove the leftover “Working Police Stops in Boulder” text.</li>
+          <li>Print each street’s action rate, because the blue segments are hard to compare.</li>
+        </ul>
+        <p class="principle">Data-ink ratio, common baseline</p>
+      </div>
+    </div>
+
+    <div class="fix">
+      <button class="zoom" type="button"><img src="img/original/map.png" width="1678" height="1054" loading="lazy" alt="The original map of stop locations"></button>
+      <div>
+        <h3>Map</h3>
+        <ul>
+          <li>Add a title and legend, and reword the campus note so it reads clearly.</li>
+          <li>Fade or group the dots that pile into a solid block in central Boulder.</li>
+        </ul>
+        <p class="principle">Labeling, overplotting</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="band band-canyon">
+  <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/CO_119_NB_past_CO_93.jpeg/1920px-CO_119_NB_past_CO_93.jpeg" loading="lazy" alt="Canyon Boulevard in Boulder with cars, a bus and a Colorado 119 highway sign">
+  <figcaption>Canyon Boulevard, second on our list with 302 stops in 2018. Photo: Dough4872, CC BY-SA 4.0</figcaption>
+</figure>
+
+<!-- ============ REDESIGN ============ -->
+<section class="chapter redesign" id="redesign">
+  <div class="prose">
+    <p class="kicker blue">Redesign</p>
+    <h2>The same questions, and now you can follow up</h2>
+    <p>I redesigned the three graphs so each one makes its point at a glance and then answers the next question. The goal is still to communicate, not to deceive. The redesign also picks up two demo-day requests: bars that are easier to compare, and bigger type. The map is unchanged, so its labels are still to do.</p>
+  </div>
+
+  <figure class="wide">
+    <button class="zoom" type="button"><img src="img/redesign/at-a-glance.png" width="3132" height="2344" loading="lazy" alt="The redesigned dashboard: hourly line chart, age chart, street chart and the unchanged map in a two by two grid"></button>
+    <figcaption>The redesign at a glance. Each part follows below at full size.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>What all three graphs share</h3>
+    <ul>
+      <li><strong>A clear first reading.</strong> The default view makes the main point with no clicks (overview first).</li>
+      <li><strong>The same two menus.</strong> The left one changes the view. The right one highlights an hour, age or street (zoom and filter).</li>
+      <li><strong>Numbers on hover</strong> (details on demand).</li>
+      <li><strong>One calm palette.</strong> “Yes” is blue, “no” is grey, “unknown” is gold, and rush-hour shading is a faint grey that stays behind the data (consistent encoding).</li>
+    </ul>
+  </div>
+
+  <!-- ===== WHEN ===== -->
+  <div class="prose" id="when">
+    <h3 class="chart-question">When do stops happen?</h3>
+    <p class="shows-title">What it shows</p>
+    <ul>
+      <li>Stops peak late in the morning: about <strong>707 at 11 AM</strong>, 8.6% of the day.</li>
+      <li>They bottom out at <strong>5 AM</strong> (about 42), then climb quickly.</li>
+      <li>They rise again at night: about 484 at 11 PM and 432 at midnight.</li>
+      <li>The shaded rush hours hold just under a third of the day’s stops, and the peak falls outside them.</li>
+    </ul>
+  </div>
+
+  <figure class="wide chart" data-w="1116" data-h="616">
+    <div class="chart-scroll"><div class="chart-stage"><iframe src="charts/stops-by-hour.html" title="Interactive chart: police stops by hour of the day, Boulder, 2018" loading="lazy" scrolling="no"></iframe></div></div>
+    <figcaption><strong>Try it:</strong> switch the left menu to share of daily stops, pick “Rush hours” on the right, then hover any point. <a href="charts/stops-by-hour.html" target="_blank" rel="noopener">Open full screen</a><span class="swipe">Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+
+  <figure class="wide narrower">
+    <button class="zoom" type="button"><img src="img/gifs/hour-interaction.gif" width="1116" height="616" loading="lazy" alt="Animation: the hourly chart switches to share of daily stops, shows hover details, then highlights rush and non-rush hours"></button>
+    <figcaption>The interaction in motion.</figcaption>
+  </figure>
+
+  <div class="wide pair">
+    <figure>
+      <button class="zoom" type="button"><img src="img/original/hour.png" width="1676" height="1032" loading="lazy" alt="The original static line chart of police stops by hour"></button>
+      <figcaption>Before: the original graph.</figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" type="button"><img src="img/redesign/hour.png" width="2232" height="1232" loading="lazy" alt="Redesigned line chart of police stops by hour with the 11 AM peak and 5 AM low labeled"></button>
+      <figcaption>After: the redesign, at full resolution.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <table class="changes">
+      <caption>What changed, and why</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">Why it helps</th></tr></thead>
+      <tbody>
+        <tr><td>The peak and low are labeled on the chart</td><td>The takeaway sits where the eye already is (annotation)</td></tr>
+        <tr><td>Lighter rush-hour shading</td><td>Context steps back so the line leads (visual hierarchy)</td></tr>
+        <tr><td>Legend moved out of the plotting area</td><td>Nothing sits on top of the data (data-ink)</td></tr>
+        <tr><td>Switch between counts and share of the day</td><td>“How many?” and “what part?” are different tasks (task abstraction)</td></tr>
+        <tr><td>Highlight rush hours, other hours or one hour</td><td>Size and fill make the group pop without hiding the rest (preattentive attributes)</td></tr>
+        <tr><td>Hover shows count, share and rush-hour status</td><td>Numbers appear only when asked for (details on demand)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WHO ===== -->
+  <div class="prose" id="who">
+    <h3 class="chart-question">How do stops end for different ages?</h3>
+    <p class="shows-title">What it shows</p>
+    <ul>
+      <li>Each bar is a ten-year age band. Blue marks stops that ended in an infraction, with that share printed on the bar.</li>
+      <li>From the 26–35 band upward, every older band has fewer stops.</li>
+      <li>From 36 to 65, only about a third of stops ended in an infraction.</li>
+      <li>The 86–95 band has the fewest stops of all, so its high share rests on very few cases.</li>
+    </ul>
+  </div>
+
+  <figure class="wide chart" data-w="1016" data-h="656">
+    <div class="chart-scroll"><div class="chart-stage"><iframe src="charts/stops-by-age.html" title="Interactive chart: traffic stops resulting in an infraction by age" loading="lazy" scrolling="no"></iframe></div></div>
+    <figcaption><strong>Try it:</strong> choose “Share of stops (100%)” to compare ages on equal footing, or show only the “Yes” or “No” stops. <a href="charts/stops-by-age.html" target="_blank" rel="noopener">Open full screen</a><span class="swipe">Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+
+  <figure class="wide narrower">
+    <button class="zoom" type="button"><img src="img/gifs/age-interaction.gif" width="1016" height="656" loading="lazy" alt="Animation: the age chart switches to a 100 percent view and a Yes only view, highlights ages 36 to 45 and shows hover details"></button>
+    <figcaption>The interaction in motion.</figcaption>
+  </figure>
+
+  <div class="wide pair">
+    <figure>
+      <button class="zoom" type="button"><img src="img/original/age.png" width="1678" height="1032" loading="lazy" alt="The original static chart of stops and infractions by age"></button>
+      <figcaption>Before: the original graph.</figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" type="button"><img src="img/redesign/age.png" width="2032" height="1312" loading="lazy" alt="Redesigned stacked bar chart of stops by age group, split by whether an infraction was given"></button>
+      <figcaption>After: the redesign, at full resolution.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <table class="changes">
+      <caption>What changed, and why</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">Why it helps</th></tr></thead>
+      <tbody>
+        <tr><td>Callouts state what the bars show; the guess about why is gone</td><td>Annotation shouldn’t claim more than the data (honest narrative)</td></tr>
+        <tr><td>Bars and their percentage labels now agree</td><td>The mark and the number say the same thing (graphical integrity)</td></tr>
+        <tr><td>Bigger type, white labels on blue, a gridline every 500</td><td>Values can be read, not guessed (contrast, legibility)</td></tr>
+        <tr><td>“Yes only” and “No only” views</td><td>Each group gets a common baseline (position channel)</td></tr>
+        <tr><td>A 100% view</td><td>Compares rates across ages, which the title asks about (task abstraction)</td></tr>
+        <tr><td>Highlight one age band and hover for counts</td><td>Focus on one group without losing the rest (filter, details on demand)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WHICH STREETS ===== -->
+  <div class="prose" id="streets">
+    <h3 class="chart-question">Which streets see the most stops?</h3>
+    <p class="shows-title">What it shows</p>
+    <ul>
+      <li><strong>Arapahoe Ave</strong> leads with 378 stops, then Canyon Blvd (302) and 30th St (228).</li>
+      <li>Volume and outcome differ: Canyon Blvd is second in stops but has the lowest action rate of the 15 (23%), while Baseline Rd and Foothills Pkwy reach 43%.</li>
+      <li>Foothills Pkwy, on its own or at an intersection, fills six of the 15 rows.</li>
+    </ul>
+  </div>
+
+  <figure class="wide chart" data-w="1016" data-h="726">
+    <div class="chart-scroll"><div class="chart-stage"><iframe src="charts/stops-by-street.html" title="Interactive chart: top 15 Boulder streets by police stops and enforcement action, 2018" loading="lazy" scrolling="no"></iframe></div></div>
+    <figcaption><strong>Try it:</strong> pick “Share of stops (100%)” to compare rates, or highlight a street you drive. <a href="charts/stops-by-street.html" target="_blank" rel="noopener">Open full screen</a><span class="swipe">Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+
+  <figure class="wide narrower">
+    <button class="zoom" type="button"><img src="img/gifs/street-interaction.gif" width="1016" height="726" loading="lazy" alt="Animation: the street chart shows only stops with action taken, switches to a 100 percent view, highlights one intersection and shows hover details"></button>
+    <figcaption>The interaction in motion.</figcaption>
+  </figure>
+
+  <div class="wide pair">
+    <figure>
+      <button class="zoom" type="button"><img src="img/original/streets.png" width="1676" height="1054" loading="lazy" alt="The original static chart of the top 15 streets"></button>
+      <figcaption>Before: the original graph.</figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" type="button"><img src="img/redesign/street.png" width="2032" height="1452" loading="lazy" alt="Redesigned stacked bar chart of the top 15 streets with the action rate labeled on each bar"></button>
+      <figcaption>After: the redesign, at full resolution.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <table class="changes">
+      <caption>What changed, and why</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">Why it helps</th></tr></thead>
+      <tbody>
+        <tr><td>Stray text removed</td><td>Everything left on screen carries information (data-ink)</td></tr>
+        <tr><td>Each bar shows its action rate, explained in a subtitle</td><td>The key comparison is printed, not estimated (direct labeling)</td></tr>
+        <tr><td>“Yes”, “No” and “Unknown” only views</td><td>Each group can be compared from a common baseline</td></tr>
+        <tr><td>A 100% view</td><td>Rates compare fairly however busy a street is (normalization)</td></tr>
+        <tr><td>Highlight one street</td><td>Find yours without losing the ranking (filtering by emphasis)</td></tr>
+        <tr><td>Hover shows counts and shares</td><td>Numbers appear only when asked for (details on demand)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WHERE ===== -->
+  <div class="prose" id="where">
+    <h3 class="chart-question">Where do stops happen? The map, unchanged</h3>
+    <p>I did not redesign the map. It still gives the geography the other graphs can’t: stops pile up in central Boulder and follow the main roads out. The problems listed in the critique are what I would fix next.</p>
+  </div>
+
+  <figure class="wide narrower">
+    <button class="zoom" type="button"><img src="img/original/map.png" width="1678" height="1054" loading="lazy" alt="Map of Boulder with a dot for each stop, densest in the center of the city, with two zoomed insets and notes"></button>
+    <figcaption>The original map, carried over as it was.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>What I would still change</h3>
+    <ul>
+      <li>Join the traffic counts to the streets and show stops per vehicle, the comparison we set out to make.</li>
+      <li>Redraw the map as binned density with a legend, linked to the street chart.</li>
+      <li>Separate whole streets from intersections, set their names in title case, and match the legend’s order to the bars.</li>
+      <li>Use one term for outcomes in both charts, give “all stops” a color of its own, and retitle the age chart to fit its default view of counts.</li>
+      <li>Hide the age chart’s “most” and “least” callouts in its 100% view, where every bar is the same height.</li>
+      <li>Start the hour axis at 5 AM so the late-night rise stays in one piece, with fewer tick labels.</li>
+      <li>Print the data source, and what counts as a stop, under each graph.</li>
+    </ul>
+  </div>
+</section>
+
+<figure class="band band-city">
+  <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Boulder-Snow-flagstaff-big.jpg/1920px-Boulder-Snow-flagstaff-big.jpg" loading="lazy" alt="Panorama of Boulder and its streets from Flagstaff Mountain in winter">
+  <figcaption>Boulder from Flagstaff Mountain. Photo: Hustvedt, CC BY-SA 3.0</figcaption>
+</figure>
+
+<!-- ============ TAKEAWAYS ============ -->
+<section class="chapter takeaways" id="takeaways">
+  <div class="prose">
+    <p class="kicker">Takeaways</p>
+    <h2>Three things I would tell anyone designing a visualization</h2>
+
+    <h3>1. Design for the comparison you want people to make</h3>
+    <p>A chart sets up comparisons, and only some of them are easy. In our stacked bars only one group shared a baseline, so comparing the others, or any rate, took guesswork. Position on a common scale is the channel people judge most accurately, so the redesign lets you drop any group to the baseline or stretch every bar to 100%, with each street’s rate printed on its bar. That is what makes it plain that Canyon Boulevard is second in stops but last of the fifteen in action rate. I now try to write the comparison as a sentence before I pick a chart, and then give that comparison the strongest channel I have.</p>
+
+    <h3>2. Interaction should answer the next question, not hold back the first</h3>
+    <p>Each redesigned graph makes its main point before you touch it: the 11 AM peak is labeled, and the percentages are printed on the bars. The menus then take the follow-ups a curious reader would ask (what share of the day is that, what about rush hour, how does my street compare), and hover keeps the numbers one gesture away. Overview first, then filter, then details on demand. Someone who never clicks should still leave with the point, and someone who does should be rewarded with an answer, not just movement.</p>
+
+    <h3>3. Consistency is part of the encoding</h3>
+    <p>Consistency was one of the hardest parts of our group dashboard, since each of us made our own graph. The first chart teaches a reader your language, and the next one is expected to keep it. In the redesign the same blue, grey and gold carry through, with the view menu always on the left and the highlight menu on the right, so the second and third graphs take less effort than the first. The places I have not finished prove the point: blue still means every stop in one chart and “yes” in the next, and one chart says “infraction” where another says “enforcement action”, so a reader has to stop and check whether they match. A dashboard is one design, not four graphs sharing a page.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="prose">
+    <p><strong>Credits.</strong> Original dashboard by Group Five: Nyssa Blanca, Rogan Tinjum, William Alexander and Phebe Foley. Critique and redesign by William Alexander.</p>
+    <p><strong>Data.</strong> City of Boulder open data, <a href="https://open-data.bouldercolorado.gov/datasets/1f850e90d27a4bf58d5b66405d59045f_0" target="_blank" rel="noopener">Demographics of Police Stops</a>, 2018. It covers stops that officers started themselves, not responses to calls. Colorado road traffic counts, 2018, informed the original plan but appear in none of the graphs.</p>
+    <p><strong>Photos</strong> from Wikimedia Commons, cropped to fit:
+      <a href="https://commons.wikimedia.org/wiki/File:The_Flatirons_and_Bluebell_Road_(52529745372).jpg" target="_blank" rel="noopener">The Flatirons and Bluebell Road</a> by joiseyshowaa (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:CHP_Charger_Front_Lights_-_National_Night_Out_2019.jpg" target="_blank" rel="noopener">CHP Charger front lights</a> by Noah Wulf (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:CO_119_NB_past_CO_93.jpeg" target="_blank" rel="noopener">CO 119 past CO 93</a> by Dough4872 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:Boulder-Snow-flagstaff-big.jpg" target="_blank" rel="noopener">Boulder from Flagstaff</a> by Hustvedt (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>).</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <div class="lightbox-bar">
+    <a id="lightboxFile" href="#" target="_blank" rel="noopener">Open image file</a>
+    <button type="button" id="lightboxClose">Close</button>
+  </div>
+  <div class="lightbox-body"><img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+</dialog>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
